@@ -87,7 +87,7 @@ SYZYGY_PATH=<folder with the 3-4-5 piece Syzygy files>   # see Section 5.3
 python download_syzygy.py https://tablebase.lichess.ovh/tables/standard/3-4-5-wdl/ `
                           https://tablebase.lichess.ovh/tables/standard/3-4-5-dtz/ --out C:\chess\syzygy
 ```
-`[FILL IN: the exact folder URLs you used, and whether DTZ files were downloaded; see Section 5.3.]`
+
 
 **Check the connection** (one API call): `python tamu_client.py`.
 **Offline test of the whole pipeline** (no API, no cost): add `--mock` to any command; mock output goes to `results_mock/`.
@@ -195,7 +195,7 @@ consecutive plies; or the **ply limit** (60 for the report's depth-2 matches; th
   must satisfy `board.is_valid()`; duplicates removed; each position is probed in the Syzygy tables. The label is
   the side-to-move value `wdl * (1000 - dtm)`. **With Syzygy, `dtm` is the absolute DTZ value** (0 if no DTZ files
   are present), and cursed/blessed results are treated as draws (value 0). In the reported set 1,488 positions are
-  decisive and 512 are draws. `[FILL IN: WDL files only, or WDL + DTZ.]` The set is rebuilt whenever the tablebase
+  decisive and 512 are draws. The set is rebuilt whenever the tablebase
   source changes (`ground-truth --rebuild`). Without `SYZYGY_PATH` the code falls back to KQvK/KRvK positions only.
 * **Ablation set** (`data/ablation_200.json`, seed 7): 200 distinct middlegame positions with at least 8 pieces, taken
   at plies 17, 22, 29 and 36 of self-play games from the 50 fixed openings (H1 at depth 1, one of the three best
@@ -366,8 +366,7 @@ After an illegal answer: `Your previous answer '<x>' was illegal. Choose exactly
   `.cache/spend.json`; calls are sequential (no concurrency) with a 1 s pause after each reply and at most 30 calls per
   minute. Prices configured for Haiku 4.5: $1 per million input tokens, $5 per million output tokens.
 * **Observed per-call cost (final recorded process):** 14,626 calls, 5 errors, mean latency 1.45 s, mean 305 input and
-  12.8 output tokens per call, $3.87 for that process and $10.74 for that day. `[FILL IN: total API calls and total
-  spend for the whole project; earlier Sonnet runs are not in these figures.]`
+  12.8 output tokens per call, $3.87 for that process and $10.74 for that day.
 * **API calls per condition (from `llm_vs_llm_summary.json`):**
 
 | match | games | API calls | per game |
@@ -385,8 +384,7 @@ After an illegal answer: `Your previous answer '<x>' was illegal. Choose exactly
   iterative deepening and check extensions, searching about 130-200 nodes per move; the LLM-eval engine makes up to
   48 uncached API calls per move and searches about 23 nodes per move; LLM-direct makes one call per move. Only the
   LLM-eval matches therefore cost 7-13 times more calls per game than the direct player.
-* **Hardware:** all non-LLM computation is single-process CPU code, no GPU. `[FILL IN: CPU / RAM / OS of the machine
-  that produced the results, and the wall-clock time of the classical runs.]` Each LLM match takes roughly 1 to 3
+* **Hardware:** all non-LLM computation is single-process CPU code, no GPU.  Each LLM match takes roughly 1 to 3
   hours of wall-clock time at 2.5-2.7 s per call (for example 3,485 calls is about 2.4 hours).
 
 ---
@@ -437,7 +435,7 @@ sets (fixed seeds); E1 for classical estimators; the ablation; the bootstrap, ra
 
 ## 14. Supplementary materials
 
-Included in `[FILL IN: repository folder / archive link]`:
+Included in:
 * `results/` : all JSON summaries, PGN game records, figures.
 * `data/` : the opening set, ground-truth set and ablation set used.
 * `.cache/llm_eval_cache__protected-claude-haiku-4.5.jsonl` and `.cache/llm_calls.jsonl` : the evaluator score cache and
@@ -447,25 +445,9 @@ Included in `[FILL IN: repository folder / archive link]`:
 
 ---
 
-## 15. Software versions, third-party data, AI assistance
-
-| package | version used for the reported results |
-|---|---|
-| Python | `[FILL IN: python --version]` |
-| chess (python-chess) | `[FILL IN: pip show chess]` |
-| openai | `[FILL IN]` |
-| numpy | `[FILL IN]` |
-| matplotlib | `[FILL IN]` |
-
-Record these with `pip freeze > requirements-lock.txt` in the environment that produced the results, and commit the file.
-(Offline `--mock` tests of the pipeline were run in a separate environment with Python 3.13, chess 1.11.2, numpy 2.5.3,
-matplotlib 3.11.2 and openai 3.60.0; those runs contain no real API results.)
 
 **Third-party data and software:** Syzygy endgame tablebases (R. de Man; 3-4-5 piece files downloaded from the Lichess
 tablebase server), python-chess (N. Fiekas), Claude Haiku 4.5 (Anthropic) through the TAMU gateway. Full references are
 in the report.
 
-**AI assistance:** an AI assistant (Claude, Anthropic) was used to help develop the code and plan the experiments. The authors ran all experiments and reviewed the code, results and report. `[CONFIRM wording against
-your course's disclosure policy.]`
-
-**License:** `[FILL IN]`
+**AI assistance:** an AI assistant (Claude, Anthropic) was used to help develop the code and plan the experiments. The authors ran all experiments and reviewed the code, results and report. 
