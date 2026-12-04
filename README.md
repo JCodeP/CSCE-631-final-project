@@ -465,8 +465,7 @@ matplotlib 3.11.2 and openai 3.60.0; those runs contain no real API results.)
 tablebase server), python-chess (N. Fiekas), Claude Haiku 4.5 (Anthropic) through the TAMU gateway. Full references are
 in the report.
 
-**AI assistance:** an AI assistant (Claude, Anthropic) was used to help develop the code, plan the experiments and
-draft the text. The authors ran all experiments and reviewed the code, results and report. `[CONFIRM wording against
+**AI assistance:** an AI assistant (Claude, Anthropic) was used to help develop the code and plan the experiments. The authors ran all experiments and reviewed the code, results and report. `[CONFIRM wording against
 your course's disclosure policy.]`
 
 **License:** `[FILL IN]`
